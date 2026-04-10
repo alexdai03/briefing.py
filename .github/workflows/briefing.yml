@@ -1,0 +1,16 @@
+name: Morning Briefing
+on:
+  schedule:
+    - cron: '0 21 * * *'  # 7 AM EST = 11 AM UTC
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install anthropic
+      - run: python briefing.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
